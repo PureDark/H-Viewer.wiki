@@ -109,3 +109,16 @@ public class Selector {
 
 需要注意的是，如果json path取到的属性是数字或者字符串，得到的结果就是这个字符串，但是如果取的是一个json对象，例如category的path是"$"，取的是当前item本身，则取到的是这个对象的完整json字符串，所以category里使用正则表达式来从整个json字符串中取出有用的数据
 
+最后，提一下其实并不一定需要网址返回的数据是纯粹的JSON才能使用json path，比如说如果网页的html中script内有所有item的json，你也可以使用item的正则表达式把这段json提取出来，然后填写path取出其中的item部分的数组，例如：
+```javascript
+
+            "item": {
+                "selector": "script",
+                "fun": "html",
+                "path": "$",
+                "regex": "app\.page\[\"pins\"\].*?(\[\{.*?\}\]);"
+            }
+```
+
+其中首先通过selector选出script（多个），然后通过regex进行匹配，匹配不到的会被排除，直到找到一个能匹配到的script，将其中app.page["pins"]后面的那部分json提取出来    
+之后完全跟上面一样的用法，先通过item的path取出数组，这里可能解析出的json本身就是个数组，所以直接用$代表取本身   
