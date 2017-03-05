@@ -56,17 +56,21 @@ jQuery选择器，支持任何jQuery支持的选择器语法
 
 ####Selector -> fun
 
-对选中的元素使用的方法，目前只支持3种情况：
+对选中的元素使用的方法，目前只支持4种情况：
 
 1.html
 
 效果等同$.html()，即得到元素的内部所有html字符串
 
-2.attr
+2.text
+
+效果等同$.text()，即得到元素的内部字符串去除html标签
+
+3.attr
 
 效果等同$.attr(param)，即得到元素的对应属性值
 
-3.null（即不在json中包含这个属性）
+4.null（即不在json中包含这个属性）
 
 效果等于得到包含元素自身的html字符串
 
@@ -394,6 +398,13 @@ http://www.jdlingyu.moe/cosplay/{pageStr:page/{page:1}/}
 {idCode:}就代表能唯一标识一个item的部分
 
 {keyword:}搜索时填入关键词的地方，后面只加冒号因为不需要默认值
+
+另外还有两个可在url中使用的参数：
+{date:yyyy-MM-dd:-2} 
+基准为当前系统时间，yyyy-MM-dd为日期格式，-2为偏移量，单位为天，比如-2就是前天，其中最后一个参数可省略  
+
+{time:HH:mm:ss:-300}
+基准为当前系统时间，HH:mm:ss为时间格式（不用担心使用了:），-300为偏移量，单位为秒，比如-2是5分钟前，其中最后一个参数可省略  
 
 ####Site -> categories
 
