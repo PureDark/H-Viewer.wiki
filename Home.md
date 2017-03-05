@@ -399,11 +399,12 @@ http://www.jdlingyu.moe/cosplay/{pageStr:page/{page:1}/}
 
 {keyword:}搜索时填入关键词的地方，后面只加冒号因为不需要默认值
 
-另外还有两个可在url中使用的参数：
-{date:yyyy-MM-dd:-2} 
+另外还有两个可在url中使用的参数：  
+
+{date:yyyy-MM-dd:-2}  
 基准为当前系统时间，yyyy-MM-dd为日期格式，-2为偏移量，单位为天，比如-2就是前天，其中最后一个参数可省略  
 
-{time:HH:mm:ss:-300}
+{time:HH:mm:ss:-300}  
 基准为当前系统时间，HH:mm:ss为时间格式（不用担心使用了:），-300为偏移量，单位为秒，比如-2是5分钟前，其中最后一个参数可省略  
 
 ####Site -> categories
