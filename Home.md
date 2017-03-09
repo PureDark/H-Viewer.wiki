@@ -4,6 +4,9 @@
 
 一个站点规则是有三部分组成的：Site, Rule, Selector ，先不说站点规则具体应该怎么写，先来了解这些结构都包含哪些数据，有什么作用
 
+Rule其实就是Selector的集合，其中规定了取不同的数据要使用哪个Selector  
+而Site就是由多个Rule构成的，其中包括indexRule（用于获取列表）， galleryRule（用于获取画册目录）等  
+
 ```ruby
 public class Site{
     int sid;
@@ -134,8 +137,7 @@ jQuery选择器，支持任何jQuery支持的选择器语法
 这样最终得到的就是http://xxx.com/thumbnail/1.jpg 
 
 ##Rule属性详解 
-Rule其实就是Selector的集合，其中规定了取不同的数据要使用哪个Selector   
-而Site就是有多个Rule构成的，其中包括indexRule（用于获取列表）， galleryRule（用于获取画册目录）等
+Rule是Selector的集合，其中规定了取不同的数据要使用哪个Selector  
 
 ####先看看这个html，下面的举例都基于它
 ```html
