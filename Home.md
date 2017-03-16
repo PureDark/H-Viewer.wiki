@@ -1,6 +1,6 @@
-####先说在前面，不要光看这篇wiki，光看很难明白的，复制一份写好的规则来作为基础进行修改，然后再参照这里的内容，这样理解起来要快得多
+#### 先说在前面，不要光看这篇wiki，光看很难明白的，复制一份写好的规则来作为基础进行修改，然后再参照这里的内容，这样理解起来要快得多
 
-#基本类型介绍
+# 基本类型介绍
 
 一个站点规则是有三部分组成的：Site, Rule, Selector ，先不说站点规则具体应该怎么写，先来了解这些结构都包含哪些数据，有什么作用
 
@@ -47,17 +47,17 @@ public class Selector {
 
 先详细介绍最基本的数据类型：
 
-##Selector属性详解
+## Selector属性详解
 Selector包含5个属性：
 
-####Selector -> selector
+#### Selector -> selector
 
 jQuery选择器，支持任何jQuery支持的选择器语法   
 不过为了兼容可能以后会有的iOS和UWP版，建议使用css3标准的伪类   
 另外特殊情况有一种：this 意味着选中当前元素   
 (如果不知道什么是jQuery选择器或者css选择器的，你大概不适合继续往下看，如果仍然很有兴趣想学，可以百度jquery选择器，进入w3cschool的页面学习)
 
-####Selector -> fun
+#### Selector -> fun
 
 对选中的元素使用的方法，目前只支持4种情况：
 
@@ -81,13 +81,13 @@ jQuery选择器，支持任何jQuery支持的选择器语法
 
 仅在fun为attr时起效，作为attr方法的参数
 
-####Selector -> regex
+#### Selector -> regex
 
 正则表达式，应用于使用上述选择器最终得到的字符串上，至少包含一个Group，即使用()包含起来的部分，最终取()中匹配到的值作为最后结果
 
 可为null，即不使用正则表达式
 
-####Selector -> replacement
+#### Selector -> replacement
 
 与regex成对使用，单独无效
 
@@ -103,7 +103,7 @@ jQuery选择器，支持任何jQuery支持的选择器语法
 ```
 最终得到的是一个表达式（rating得到的表达式会最终计算出一个结果）
 
-####讲了这么多，我们来看一个例子
+#### 讲了这么多，我们来看一个例子
 
 ```html
 <div class="manga_items">
@@ -136,10 +136,10 @@ jQuery选择器，支持任何jQuery支持的选择器语法
 ```
 这样最终得到的就是http://xxx.com/thumbnail/1.jpg 
 
-##Rule属性详解 
+## Rule属性详解 
 Rule是Selector的集合，其中规定了取不同的数据要使用哪个Selector  
 
-####先看看这个html，下面的举例都基于它
+#### 先看看这个html，下面的举例都基于它
 ```html
 <div class="manga_items">
    <div class="manga_item">
@@ -154,7 +154,7 @@ Rule是Selector的集合，其中规定了取不同的数据要使用哪个Selec
 
 Rule实例包含以下 Selector
 
-####item
+#### item
 
 在indexRule中应该选中每一个独立的画册item，选出的应该是元素集合
 
@@ -173,7 +173,7 @@ Rule实例包含以下 Selector
 其中div.manga_items>div.manga_item能确实地选到所有manga_item，但是只写div.manga_item也可以，写法不只一种，具体请参照css选择器   
 此处规定了父元素必须是div.manga_items，只是为了确保不会选中多余的元素
 
-####idCode
+#### idCode
 
 能标识出这个item的唯一标识，将会填在Site.galleryUrl的{idCode:}处    
 例如，如果Site.galleryUrl是 http://xxx.com/gallery/{idCode}/page/{page:1}    
@@ -190,29 +190,29 @@ Rule实例包含以下 Selector
 注1：因为这里的表达式都是基于已取出的item的，所以只需要写a，就相当于在每个.manga_item内部取a标签元素了   
 注2：正则表达式取出来的只有一个Group时，不需要填写替换式为 "$1" ，会自动取用这个Group
 
-####title
+#### title
 
 item的标题，会显示在首页的列表中，可选，看到这的朋友可以试试写一个取出例子里的标题的Selector
 
-####uploader
+#### uploader
 
 item的上传者，会显示在首页的列表中，可选
 
-####cover
+#### cover
 
 item的封面url，会显示在首页的列表中，可选
 
 需要注意的是支持绝对URL和相对URL，如果获取到的是相对URL不需要使用正则进行更多处理
 
-####category
+#### category
 
 item的分类，会显示在首页的列表中，可选
 
-####datetime
+#### datetime
 
 item的发布时间，会显示在首页的列表中，可选
 
-####rating
+#### rating
 
 item的评分，会显示在首页的列表中，可选
 
@@ -220,7 +220,12 @@ item的评分，会显示在首页的列表中，可选
 
 注：经过处理最终得到的字符串如果是数字，会转成float，如果得到的是一个数学表达式，则会采用表达式计算结果，其他情况则使用字符串长度作为分数
 
-####tags
+#### description
+
+item的文字介绍，当使用瀑布流且item没有封面时，会显示在瀑布流中封面的位置  
+还会显示在点开item后的详情Tab里  
+
+#### tags
 
 item的标签，获取到的应该是元素集合，以期能得到复数个tag，如只能获取到一个元素，并最终得到一个包含了复数个tag，并以一定规则分隔的字符串，则使用正则表达式进行获取，所有符合regex的匹配都将加入tags列表，例如：
 ```json
@@ -236,7 +241,7 @@ bunny girl, fox boy, full color, furry, furry, judy hopps, nick wilde, zootopia,
 ```
 这样的以,为分隔符的字符串，经过regex的匹配，则能将其中所有匹配成功的单个tag取出，另外要注意的是每一个取出的tag会自动进行trim()操作
 
-####tagRule
+#### tagRule
 
 新的获取Tag的方法，如果指定了tagRule则tags会被忽略   
 包含item、title、url三个Selector  
@@ -261,7 +266,7 @@ bunny girl, fox boy, full color, furry, furry, judy hopps, nick wilde, zootopia,
 ```
 其中要注意的是url如果有分页，需要用正则加上page参数
 
-####pictureRule
+#### pictureRule
 一般只在galleryRule中包含  
 包含item、id、thumbnail、url、highRes五个Selector  
 例：
@@ -287,18 +292,18 @@ bunny girl, fox boy, full color, furry, furry, judy hopps, nick wilde, zootopia,
             }
         }
 ```
-#####pictureRule.item
+##### pictureRule.item
 选中图册页的每一个图片，选出来的应该是一个集合，这里的regex的作用是筛选，选出的集合中不能匹配的元素会被舍弃  
 
-####pictureRule.thumbnail
+#### pictureRule.thumbnail
 
 每个选出的图片item对应的缩略图URL
 
-#####pictureRule.url
+##### pictureRule.url
 
 每个选出的图片的大图URL，或大图浏览页的跳转URL（需要一个Flag，下面说到Site时再解释）
 
-#####pictureRule.highRes
+##### pictureRule.highRes
 
 可选  
 
@@ -306,7 +311,7 @@ bunny girl, fox boy, full color, furry, furry, judy hopps, nick wilde, zootopia,
 
 获取方法可以是在页面中就能直接得到高清地址，也可以是使用原来的图片地址进行正则替换，最后得到高清图片地址
 
-####videoRule
+#### videoRule
 一般只在galleryRule中包含  
 包含item、thumbnail、content三个Selector  
 例：
@@ -324,39 +329,39 @@ bunny girl, fox boy, full color, furry, furry, judy hopps, nick wilde, zootopia,
                 }
             }
 ```
-#####videoRule.item
+##### videoRule.item
 选中详情页的每一个视频，选出来的应该是一个集合，这里的regex的作用是筛选，选出的集合中不能匹配的元素会被舍弃  
 
-#####videoRule.thumbnail
+##### videoRule.thumbnail
 选出视频的预览图，如果没有定义这个Selector的话将会采用封面作为视频预览图   
 
-#####videoRule.content
+##### videoRule.content
 选出视频的播放相关的数据，可以是完整的video标签、也可以是单独取video的源地址，鉴于现在的大部分网站定制html5播放器都需要js才能运行，大部分情况还是只能取源地址使用默认html5播放器进行播放   
 
-####注意：comment相关的Selector已被commentRule取代
-#####例如：commentItem替换成commentRule.item
-####commentRule.item
+#### 注意：comment相关的Selector已被commentRule取代  
+##### 例如：commentItem替换成commentRule.item  
+#### commentRule.item
 
 选中每一个独立的评论item，选出的应该是元素集合，可选   
 如果有评论的话可以通过这个Selector获取，没有也不影响，下面所有comment的Selector都是基于这个所选出的item
 
-####commentRule.avatar
+#### commentRule.avatar
 
 评论者的头像地址，可选
 
-####commentRule.author
+#### commentRule.author
 
 评论者的昵称，可选
 
-####commentRule.datetime
+#### commentRule.datetime
 
 评论发布时间，可选
 
-####commentRule.content
+#### commentRule.content
 
 评论主体内容，可以包含html代码，不需要取出纯字符串，会进行处理，表情图片也能显示
 
-####最后：解释一下indexRule和galleryRule的不同
+#### 最后：解释一下indexRule和galleryRule的不同
 
 indexRule中，item取的应该是列表中每一个画册item    
 idCode、title、uploader、cover、category、datetime、tags都是基于item选择器选出的每一个item的
@@ -364,13 +369,13 @@ idCode、title、uploader、cover、category、datetime、tags都是基于item�
 galleryRule中，   
 title、uploader、cover、category、datetime、tags都需要基于整个html进行选择  
 
-##Site属性详解
+## Site属性详解
 
-####Site -> title
+#### Site -> title
 
 站点名称，显示在侧边栏，选中站点后显示在顶部标题栏
 
-####Site -> indexUrl, galleryUrl, searchUrl, loginUrl
+#### Site -> indexUrl, galleryUrl, searchUrl, loginUrl
 
 ```json
     "indexUrl": "http://g.e-hentai.org/?page={page:0}",
@@ -409,11 +414,11 @@ http://www.jdlingyu.moe/cosplay/{pageStr:page/{page:1}/}
 {time:HH:mm:ss:-300}  
 基准为当前系统时间，HH:mm:ss为时间格式（不用担心使用了:），-300为偏移量，单位为秒，比如-2是5分钟前，其中最后一个参数可省略  
 
-####Site -> categories
+#### Site -> categories
 
 站点分类，采用indexRule获取数据，具体看最后的站点规则总览
 
-####Site -> indexRule, galleryRule, searchRule
+#### Site -> indexRule, galleryRule, searchRule
 
 indexRule是首页（和分类）使用的规则
 
@@ -423,75 +428,75 @@ searchRule是搜索页使用的规则，此项为可选，如不填则搜索时�
 
 extraRule是配合flag使用的Rule
 
-####Site -> flag
+#### Site -> flag
 
 对该站点的item的显示做一些自定义，多个flag用|分隔
 
 目前支持的flag有
 
-#####noCover
+##### noCover
 
 隐藏封面
 
-#####noTitle
+##### noTitle
 
 隐藏标题，会将Tag的行数设为3行（默认为2行）
 
-#####noRating
+##### noRating
 
 隐藏评分
 
-#####noTag
+##### noTag
 
 隐藏标签，会将标题的最高行数设为2行（默认1行）
 
-#####repeatedThumbnail
+##### repeatedThumbnail
 
 标记网站的图册目录的预览图是一张大图，通过background-position进行移位显示，比如g.e-hentai
 
 使用该标记后应用内会进行相应处理
 
-#####singlePageBigPicture
+##### singlePageBigPicture
 
 标记网站的大图是单页浏览的，图册目录获取到的pictureUrl只是大图浏览页的地址   
 
 那么获取大图浏览单页的图片地址的选择器应填入
-######extraRule->pictureRule->url
+###### extraRule->pictureRule->url
 
-#####preloadGallery
+##### preloadGallery
 
 预加载图册详情页，使用该flag会在列表中时就预先加载每个item的详情页，并把获取到的数据填入，刷新列表中item的显示   
 比如pixiv在列表中获取不到tag，tags的Selector是在galleryRule中的，则使用该flag后会预先加载详情页，获取到tag并刷新显示在列表中
 
-#####secondLevelGallery
+##### secondLevelGallery
 
 标记网站的点开每个item后，还可能要再进行一层跳转才能进入多图的页面，使用该flag后，galleryRule取到的picture的url应为跳转地址而不是图片地址，如果是图片地址则当成正常图片展示，对于跳转的页面的获取规则填入extraRule  
 
-#####onePicGallery
+##### onePicGallery
 
 标记网站的每个item只有一张图片，只有拥有这个flag的站点，会对设置中的“单图直接浏览”生效，即画册只有一张图时点击直接打开浏览界面，跳过目录页   
 
-#####jsNeededIndex、jsNeededGallery、jsNeededPicture、jsNeededAll
+##### jsNeededIndex、jsNeededGallery、jsNeededPicture、jsNeededAll
 
 前三个分别为标记每个阶段是否需要采用模拟浏览器的方式加载网页，即可以执行初始化js以生成页面，jsNeededAll则是包含前三项   
 注：使用模拟浏览器方式加载会导致读取速度变慢、并会占用更多资源，除非确定必须执行js才能生成页面，否则不要加这几个flag   
 
-#####jsScroll
+##### jsScroll
 
 标记网站翻页使用模拟滚动的方式，需要和jsNeeded的flag一起使用，标记此项以后URL中不要含有page参数，翻页时模拟的浏览器会模拟一次页面滚动到底部的操作    
 
-#####postIndex、postGallery、postPicture、postAll
+##### postIndex、postGallery、postPicture、postAll
 
 标记网站请求是否需要使用POST方法   
 注1：一些网站必须用post，一些则是必须用get，用post反而得不到数据   
 注2：参数正常地像GET方法一样放在url后面就行了  
 
-####Site -> cookie
+#### Site -> cookie
 
 网站cookie，填入的话会在进行请求时带上，用于一些需要登陆的网站，通过应用内的登录功能会自动获取到并填入，无特殊情况不需要手动修改
 
 
-#站点规则JSON总览
+# 站点规则JSON总览
 
 下面是一个站点规则的具体JSON：
 拿g.e-hentai作为示例，先看JSON，我相信任何一个程序员只需要看一下json就能大致了解每个元素的具体含义，如果有不明白的地方可以再详细看上面的解释：
@@ -615,7 +620,7 @@ extraRule是配合flag使用的Rule
     }
 }
 ```
-###网页版测试工具  
+### 网页版测试工具  
 最后提供一个网页版测试工具：   
 https://hviewer.herokuapp.com/index.html   
 https://hviewer.herokuapp.com/gallery.html
