@@ -1,4 +1,4 @@
-#Selector结构
+# Selector结构
 ```ruby
 public class Selector {
     public String selector, fun, param, path, regex, replacement;
