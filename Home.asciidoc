@@ -2,9 +2,10 @@
 
 # 基本类型介绍
 
-一个站点规则是有三部分组成的：Site, Rule, Selector ，先不说站点规则具体应该怎么写，先来了解这些结构都包含哪些数据，有什么作用
+一个站点规则是有三部分组成的：Site, Rule, Selector ，先不说站点规则具体应该怎么写，先来了解这些结构都包含哪些数据，有什么作用  
 
 Rule其实就是Selector的集合，其中规定了取不同的数据要使用哪个Selector  
+
 而Site就是由多个Rule构成的，其中包括indexRule（用于获取列表）， galleryRule（用于获取画册目录）等  
 
 ```ruby
@@ -53,8 +54,11 @@ Selector包含5个属性：
 #### Selector -> selector
 
 jQuery选择器，支持任何jQuery支持的选择器语法   
+
 不过为了兼容可能以后会有的iOS和UWP版，建议使用css3标准的伪类   
+
 另外特殊情况有一种：this 意味着选中当前元素   
+
 (如果不知道什么是jQuery选择器或者css选择器的，你大概不适合继续往下看，如果仍然很有兴趣想学，可以百度jquery选择器，进入w3cschool的页面学习)
 
 #### Selector -> fun
@@ -112,6 +116,7 @@ jQuery选择器，支持任何jQuery支持的选择器语法
    </div>
 </div>
 ```
+
 我们想要取得img标签的src中的图片地址，那么selector应该怎么写呢？
 ```javascript
 {
@@ -123,7 +128,9 @@ jQuery选择器，支持任何jQuery支持的选择器语法
 这样取出来的就是 http://xxx.com/1.jpg 了  
 
 但是假设，我们需要获取缩略图，但是缩略图网址在html中没有   
+
 而你知道这个网站的缩略图格式应该是这样： http://xxx.com/thumbnail/1.jpg   
+
 那么怎么办呢？就要使用到正则表达式和替换式了
 ```javascript
 {
@@ -188,6 +195,7 @@ Rule实例包含以下 Selector
 }
 ```
 注1：因为这里的表达式都是基于已取出的item的，所以只需要写a，就相当于在每个.manga_item内部取a标签元素了   
+
 注2：正则表达式取出来的只有一个Group时，不需要填写替换式为 "$1" ，会自动取用这个Group
 
 #### title
@@ -223,6 +231,7 @@ item的评分，会显示在首页的列表中，可选
 #### description
 
 item的文字介绍，当使用瀑布流且item没有封面时，会显示在瀑布流中封面的位置  
+
 还会显示在点开item后的详情Tab里  
 
 #### tags
@@ -343,6 +352,7 @@ bunny girl, fox boy, full color, furry, furry, judy hopps, nick wilde, zootopia,
 #### commentRule.item
 
 选中每一个独立的评论item，选出的应该是元素集合，可选   
+
 如果有评论的话可以通过这个Selector获取，没有也不影响，下面所有comment的Selector都是基于这个所选出的item
 
 #### commentRule.avatar
@@ -389,17 +399,27 @@ title、uploader、cover、category、datetime、tags都需要基于整个html�
 searchUrl和loginUrl都是可选
 
 其中{page:0}代表填入页数参数的地方，0代表起始数值，有些网站从0开始，有些从1开始   
+
 注1：如果有一些网站每次翻页页数增加数值不为1，则参数为{page:起始数字:每次增加}    
+
 例如xbooru的URL：http://xbooru.com/index.php?page=post&s=list&pid={page:0:42}    
+
 注2：如果想在第一页时不填入page参数，例如绝对领域：   
+
 http://www.jdlingyu.moe/cosplay/page/2/ 能获取到数据   
+
 http://www.jdlingyu.moe/cosplay/page/1/ 则不能获取到数据   
+
 第一页必须是   
+
 http://www.jdlingyu.moe/cosplay/
 
 则Url应该为  
+
 http://www.jdlingyu.moe/cosplay/{pageStr:page/{page:1}/}
+
 其中pageStr标明了page相关的字符串，有pageStr这个参数的url，在page等于起始页时会不填入pageStr参数   
+
 即，在page为1时，绝对领域得到的url是 http://www.jdlingyu.moe/cosplay/   
 
 {idCode:}就代表能唯一标识一个item的部分
@@ -466,6 +486,7 @@ extraRule是配合flag使用的Rule
 ##### preloadGallery
 
 预加载图册详情页，使用该flag会在列表中时就预先加载每个item的详情页，并把获取到的数据填入，刷新列表中item的显示   
+
 比如pixiv在列表中获取不到tag，tags的Selector是在galleryRule中的，则使用该flag后会预先加载详情页，获取到tag并刷新显示在列表中
 
 ##### secondLevelGallery
@@ -479,6 +500,7 @@ extraRule是配合flag使用的Rule
 ##### jsNeededIndex、jsNeededGallery、jsNeededPicture、jsNeededAll
 
 前三个分别为标记每个阶段是否需要采用模拟浏览器的方式加载网页，即可以执行初始化js以生成页面，jsNeededAll则是包含前三项   
+
 注：使用模拟浏览器方式加载会导致读取速度变慢、并会占用更多资源，除非确定必须执行js才能生成页面，否则不要加这几个flag   
 
 ##### jsScroll
@@ -488,7 +510,9 @@ extraRule是配合flag使用的Rule
 ##### postIndex、postGallery、postPicture、postAll
 
 标记网站请求是否需要使用POST方法   
+
 注1：一些网站必须用post，一些则是必须用get，用post反而得不到数据   
+
 注2：参数正常地像GET方法一样放在url后面就行了  
 
 #### Site -> cookie
@@ -499,6 +523,7 @@ extraRule是配合flag使用的Rule
 # 站点规则JSON总览
 
 下面是一个站点规则的具体JSON：
+
 拿g.e-hentai作为示例，先看JSON，我相信任何一个程序员只需要看一下json就能大致了解每个元素的具体含义，如果有不明白的地方可以再详细看上面的解释：
 
 ```javascript
@@ -621,9 +646,11 @@ extraRule是配合flag使用的Rule
 }
 ```
 ### 网页版测试工具  
-最后提供一个网页版测试工具：   
-https://hviewer.herokuapp.com/index.html   
-https://hviewer.herokuapp.com/gallery.html
+最后提供一个网页版测试工具：  
+
+https://hviewer.herokuapp.com/index.html 
+
+https://hviewer.herokuapp.com/gallery.html 
 
 第一个是测试获取列表的，第二个是测试点开后获取详情的   
 
