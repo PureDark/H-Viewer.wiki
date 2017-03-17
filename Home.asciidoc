@@ -280,7 +280,9 @@ bunny girl, fox boy, full color, furry, furry, judy hopps, nick wilde, zootopia,
 
 #### pictureRule
 一般只在galleryRule中包含  
+
 包含item、id、thumbnail、url、highRes五个Selector  
+
 例：
 ```javascript
         "pictureRule": {
@@ -304,10 +306,11 @@ bunny girl, fox boy, full color, furry, furry, judy hopps, nick wilde, zootopia,
             }
         }
 ```
+
 ##### pictureRule.item
 选中图册页的每一个图片，选出来的应该是一个集合，这里的regex的作用是筛选，选出的集合中不能匹配的元素会被舍弃  
 
-#### pictureRule.thumbnail
+##### pictureRule.thumbnail
 
 每个选出的图片item对应的缩略图URL
 
@@ -325,7 +328,9 @@ bunny girl, fox boy, full color, furry, furry, judy hopps, nick wilde, zootopia,
 
 #### videoRule
 一般只在galleryRule中包含  
+
 包含item、thumbnail、content三个Selector  
+
 例：
 ```javascript
             "videoRule": {
@@ -341,6 +346,7 @@ bunny girl, fox boy, full color, furry, furry, judy hopps, nick wilde, zootopia,
                 }
             }
 ```
+
 ##### videoRule.item
 选中详情页的每一个视频，选出来的应该是一个集合，这里的regex的作用是筛选，选出的集合中不能匹配的元素会被舍弃  
 
