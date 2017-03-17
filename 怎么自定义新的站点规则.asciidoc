@@ -81,7 +81,7 @@ jQuery选择器，支持任何jQuery支持的选择器语法
 
 效果等于得到包含元素自身的html字符串
 
-####Selector -> param
+#### Selector -> param
 
 仅在fun为attr时起效，作为attr方法的参数
 
