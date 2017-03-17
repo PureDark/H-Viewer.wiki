@@ -382,10 +382,12 @@ bunny girl, fox boy, full color, furry, furry, judy hopps, nick wilde, zootopia,
 
 #### 最后：解释一下indexRule和galleryRule的不同
 
-indexRule中，item取的应该是列表中每一个画册item    
+indexRule中，item取的应该是列表中每一个画册item 
+
 idCode、title、uploader、cover、category、datetime、tags都是基于item选择器选出的每一个item的
 
 galleryRule中，   
+
 title、uploader、cover、category、datetime、tags都需要基于整个html进行选择  
 
 ## Site属性详解
