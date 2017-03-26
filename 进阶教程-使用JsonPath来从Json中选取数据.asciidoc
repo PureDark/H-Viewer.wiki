@@ -9,6 +9,8 @@ public class Selector {
 
 具体的JsonPath使用请参考：link:https://github.com/jayway/JsonPath[jayway/JsonPath]    
 
+注：应用的path属性支持用“,”分隔的多个JsonPath，用法类似css选择器   
+
 我在这里只简单介绍一下用法    
 
 先看这个模拟的数据，假设这个是一个网站的API返回的数据：
