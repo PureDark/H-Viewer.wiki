@@ -1,5 +1,3 @@
-# 通过chrome来查看android数据库。
-
 #### 我在0.10.1 引入了Facebook推出的[Stetho](http://facebook.github.io/stetho/) 
 
 #### 可以通过chrome对应用进行调试 
