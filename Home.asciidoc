@@ -481,6 +481,10 @@ extraRule是配合flag使用的Rule
 
 隐藏标签，会将标题的最高行数设为2行（默认1行）
 
+##### loginRequired
+
+标记该网站要求登录，在第一次打开时会自动弹出登录界面
+
 ##### repeatedThumbnail
 
 标记网站的图册目录的预览图是一张大图，通过background-position进行移位显示，比如g.e-hentai
