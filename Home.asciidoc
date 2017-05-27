@@ -137,7 +137,7 @@ jQuery选择器，支持任何jQuery支持的选择器语法
     "selector": "div.manga_item > img"
     "fun": "attr",
     "param": "src",
-    "regex": "(http://xxx.com)/(\d+\\.jpg)",
+    "regex": "(http://xxx.com)/(\\d+\\.jpg)",
     "replacement": "$1/thumbnail/$2"
 }
 ```
@@ -178,13 +178,14 @@ Rule实例包含以下 Selector
 }
 ```
 其中div.manga_items>div.manga_item能确实地选到所有manga_item，但是只写div.manga_item也可以，写法不只一种，具体请参照css选择器   
+
 此处规定了父元素必须是div.manga_items，只是为了确保不会选中多余的元素
 
 #### idCode
 
 能标识出这个item的唯一标识，将会填在Site.galleryUrl的{idCode:}处    
 
-例如，如果Site.galleryUrl是 http://xxx.com/gallery/{idCode}/page/{page:1}    
+例如，如果Site.galleryUrl是 http://xxx.com/gallery/{idCode:}/page/{page:1}    
 
 那么这里要获取到的就是 http://xxx.com/gallery/10000-1 中的 10000-1    
 
